@@ -155,11 +155,32 @@ Updating population: 1 1
 
 ## 七、仓库内容
 
-| 文件 | 说明 |
+| 路径 | 说明 |
 |---|---|
 | `README.md` | 本文件：克隆与运行报告 |
+| `源码/BrowserQuestOriginal/` | **克隆下来的完整源码**，473 个文件、79 个 `.js`，可在 GitHub 上逐行查看 |
 | `作业-5-程序设计作业.pptx` | 作业说明幻灯片 |
 | `截图/` | 本地实际运行的 4 张截图 |
 
-> 完整的可运行源码请从上游仓库克隆：<https://github.com/absolve/BrowserQuestOriginal>
-> 本仓库只保存作业报告与运行证据，不重复托管上游的完整代码与素材。
+源码部分与上游仓库 <https://github.com/absolve/BrowserQuestOriginal>（提交 `96b03dd`）内容一致，已逐文件做过 SHA-1 校验。
+
+### 未纳入仓库的内容及原因
+
+| 内容 | 原因 |
+|---|---|
+| `node_modules/` | 第三方依赖，可用 `npm install` 重新安装；体积大且不适合入库 |
+| `runtime/` | 项目附带的便携版 Node（93 MB），超过 GitHub 单文件 100 MB 限制，也无需入库 |
+| `godot-browser-quest/` | 上游附带的另一套 Godot 客户端重写工程，与网页版游戏的运行无关 |
+| `tools/maps/tmx/map.tmx` | 64 MB 的 Godot 地图文件，超过 GitHub 单文件限制，网页版不使用 |
+
+## 八、直接从本仓库运行
+
+```bash
+git clone https://github.com/jiudong380/programming-homework-5.git
+cd "programming-homework-5/源码/BrowserQuestOriginal"
+npm install --registry=https://registry.npmmirror.com
+```
+
+然后按第三节第 4–6 步启动（`node server/js/main.js` + `node tools/serve-client.js`，浏览器打开 `http://localhost:8080/index.html`）。
+
+> 仓库内已包含 `client/config/config_local.json`（`host: localhost`、`port: 8000`），所以**不需要**再做第三节第 3 步的配置复制。
