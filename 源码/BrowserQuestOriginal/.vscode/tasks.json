@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "安装依赖 (npm install)",
+      "type": "shell",
+      "command": "${workspaceFolder}/runtime/npm.cmd",
+      "args": ["install", "--registry=https://registry.npmmirror.com"],
+      "problemMatcher": []
+    },
+    {
+      "label": "启动游戏服务端",
+      "type": "shell",
+      "command": "${workspaceFolder}/runtime/node.exe",
+      "args": ["server/js/main.js"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "启动客户端网页服务",
+      "type": "shell",
+      "command": "${workspaceFolder}/runtime/node.exe",
+      "args": ["tools/serve-client.js"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
